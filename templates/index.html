@@ -1,83 +1,66 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
-    <title>Мой Блог</title>
-</head>
-<body>
-<header>
-    <h1>Добро пожаловать в мой блог!</h1>
-</header>
-<main>
-    {% block content %}
-    <section>
-        <h2>Мои достижения</h2>
-        <p>Я изучил Flask и создал свой блог!</p>
-        <ul>
-            <li>Python</li>
-            <li>Flask</li>
-            <li>HTML/CSS</li>
-        </ul>
-    </section>
-    <section>
-        <h2>Мои знания</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Тема 1</th>
-                    <th>Тема 2</th>
-                    <th>Тема 3</th>
-                    <th>Тема 4</th>
-                    <th>Тема 5</th>
-                    <th>Тема 6</th>
-                    <th>Тема 7</th>
-                    <th>Тема 8</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>80%</td>
-                    <td>90%</td>
-                    <td>95%</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>70%</td>
-                    <td>85%</td>
-                    <td>85%</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    </tr>
-                <tr>
-                    <td>Хорошо</td>
-                    <td>Отлично</td>
-                    <td>Отлично</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-    <section>
-        <h2>Перейти к дневнику</h2>
-        <a href="/diary">Дневник программиста</a>
-    </section>
-    {% endblock %}
-</main>
-<footer>
-    <p>Мой Блог</p>
-</footer>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<section>
+    <h2>Мои достижения</h2>
+    <p>Я изучил Flask и создал свой блог!</p>
+    <ul>
+        <li>Python</li>
+        <li>Flask</li>
+        <li>HTML/CSS</li>
+    </ul>
+</section>
+<section>
+    <h2>Мои знания</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Тема 1</th>
+                <th>Тема 2</th>
+                <th>Тема 3</th>
+                <th>Тема 4</th>
+                <th>Тема 5</th>
+                <th>Тема 6</th>
+                <th>Тема 7</th>
+                <th>Тема 8</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>80%</td>
+                <td>90%</td>
+                <td>95%</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>70%</td>
+                <td>85%</td>
+                <td>85%</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Хорошо</td>
+                <td>Отлично</td>
+                <td>Отлично</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+<section>
+    <h2>Перейти к дневнику</h2>
+    <a href="{{ url_for('diary') }}">Дневник программиста</a>
+</section>
+{% endblock %}

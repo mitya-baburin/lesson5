@@ -1,24 +1,31 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
     <title>{% block title %}Мой Блог{% endblock %}</title>
 </head>
 <body>
-    <header>
-        <h1>Добро пожаловать в мой блог!</h1>
-        <nav>
-            <a href="{{ url_for('home') }}">Главная</a>
-            <a href="{{ url_for('diary') }}">Дневник программиста</a>
-        </nav>
-    </header>
-    <main>
-        {% block content %}{% endblock %}
-    </main>
-    <footer>
-        <p>Мой Блог</p>
-    </footer>
+<header>
+    <h1>Добро пожаловать в мой блог!</h1>
+    <nav>
+        <a href="{{ url_for('home') }}">Главная</a>
+        <a href="{{ url_for('diary') }}">Дневник программиста</a>
+        {% if 'user_id' in session %}
+            <a href="{{ url_for('personal') }}">Профиль</a>
+            <a href="{{ url_for('logout') }}">Выйти</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Регистрация</a>
+            <a href="{{ url_for('login') }}">Войти</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>Мой Блог</p>
+</footer>
 </body>
 </html>
